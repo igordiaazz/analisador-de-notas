@@ -11,28 +11,30 @@ while True:
     alunos = []
 
     quantos_alunos = int(input("Insira a quantidade de alunos (0 para sair): "))
+
+    if quantos_alunos == 0:
+        print("Saindo...")
+        break
+
     for i in range(quantos_alunos):
         nome = input("Nome do aluno: ").title()
         nota1 = float(input("Nota 1: "))
         nota2 = float(input("Nota 2: "))
         nota3 = float(input("Nota 3: "))
 
-    if quantos_alunos == 0:
-        print("Saindo...")
-        break
-    if nota1 > 10 or nota1 < 0:
-        print("Alerta: Insira um valor entre 0 e 10")
-        continue
-    elif nota2 > 10 or nota2 < 0:
-        print("Alerta: Insira um valor entre 0 e 10")
-        continue
-    elif nota3 > 10 or nota3 < 0:
-        print("Alerta: Insira um valor entre 0 e 10")
-        continue
+        if nota1 > 10 or nota1 < 0:
+            print("Alerta: Insira um valor entre 0 e 10")
+            continue
+        elif nota2 > 10 or nota2 < 0:
+            print("Alerta: Insira um valor entre 0 e 10")
+            continue
+        elif nota3 > 10 or nota3 < 0:
+            print("Alerta: Insira um valor entre 0 e 10")
+            continue
 
-    aluno_cadastrado = Aluno(nome)
-    aluno_cadastrado.colocar_nota(nota1,nota2,nota3)
-    alunos.append(aluno_cadastrado)
+        aluno_cadastrado = Aluno(nome)
+        aluno_cadastrado.colocar_nota(nota1, nota2, nota3)
+        alunos.append(aluno_cadastrado)
 
     media_turma = analisar(alunos)
 
@@ -75,7 +77,7 @@ while True:
     indices = np.argsort(medias)
     for indice in indices:
         aluno = alunos[indice]
-        print(f"{aluno.nome} | Média: {aluno.media}")
+        print(f"{aluno.nome} | Média: {aluno.media:.2}")
 
 
 
